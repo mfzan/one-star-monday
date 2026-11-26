@@ -16,6 +16,12 @@ REVIEW = (
 
 def main() -> int:
     os.umask(0o022)
+    # The gate only accepts 1-180 characters and at most 25 words, so
+    # refuse to write a review that drifted outside those bounds.
+    words = REVIEW.split()
+    if not 1 <= len(REVIEW) <= 180 or len(words) > 25:
+        print("review outside the gate: %d chars, %d words" % (len(REVIEW), len(words)), file=sys.stderr)
+        return 1
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
